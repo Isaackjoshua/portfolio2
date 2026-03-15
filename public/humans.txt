@@ -8,18 +8,14 @@ and graphic assets behind this site humanstxt.org.
 
 _______________________________________________________________________________
 
-DESIGNER | デザイナー
+DEVELOPER | デベロッパー
 
-Hamish Williams
-Hand crafted design & web development
+Isaack Joshua
+AI/ML Developer
 
-Design tools:
-Figma
-Photoshop
-Blender
-
-twitter.com/hamishmw
-github.com/hamishmw
+Links:
+linkedin.com/in/isaack-joshua-7277ba29a
+github.com/Isaackjoshua
 
 _______________________________________________________________________________
 

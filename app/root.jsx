@@ -47,10 +47,10 @@ export const links = () => [
 ];
 
 export const loader = async ({ request, context }) => {
-  const { url } = request;
-  const { pathname } = new URL(url);
-  const pathnameSliced = pathname.endsWith('/') ? pathname.slice(0, -1) : url;
-  const canonicalUrl = `${config.url}${pathnameSliced}`;
+  const { origin, pathname } = new URL(request.url);
+  const canonicalPath =
+    pathname.endsWith('/') && pathname !== '/' ? pathname.slice(0, -1) : pathname;
+  const canonicalUrl = `${origin}${canonicalPath}`;
 
   const { getSession, commitSession } = createCookieSessionStorage({
     cookie: {
@@ -94,10 +94,8 @@ export default function App() {
   }
 
   useEffect(() => {
-    console.info(
-      `${config.ascii}\n`,
-      `Taking a peek huh? Check out the source code: ${config.repo}\n\n`
-    );
+    if (!config.repo) return;
+    console.info(`${config.ascii}\n`, `Taking a peek huh? Source code: ${config.repo}\n\n`);
   }, []);
 
   return (
@@ -106,7 +104,7 @@ export default function App() {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* Theme color doesn't support oklch so I'm hard coding these hexes for now */}
-        <meta name="theme-color" content={theme === 'dark' ? '#111' : '#F2F2F2'} />
+        <meta name="theme-color" content={theme === 'dark' ? '#071225' : '#F6F6F6'} />
         <meta
           name="color-scheme"
           content={theme === 'light' ? 'light dark' : 'dark light'}

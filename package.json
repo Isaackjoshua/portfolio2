@@ -1,9 +1,8 @@
 {
-  "name": "portfolio",
-  "homepage": "https://hamishw.com",
-  "description": "Portfolio site for Hamish Williams",
-  "repository": "https://github.com/HamishMW/portfolio.git",
-  "author": "Hamish Williams",
+  "name": "isaack-portfolio",
+  "description": "Personal portfolio of Isaack Joshua",
+  "repository": "",
+  "author": "Isaack Joshua",
   "sideEffects": false,
   "type": "module",
   "scripts": {
@@ -24,7 +23,7 @@
     "@remix-run/react": "^2.7.1",
     "framer-motion": "11.0.5",
     "isbot": "^4.1.0",
-    "miniflare": "^3.20231030.4",
+    "miniflare": "^4.20250906.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "rehype-img-size": "^1.0.1",
@@ -38,12 +37,12 @@
     "@mdx-js/rollup": "^3.0.1",
     "@remix-run/dev": "^2.7.1",
     "@storybook/addon-a11y": "^7.6.17",
-    "@storybook/addon-essentials": "^7.6.17",
+    "@storybook/addon-essentials": "^8.6.14",
     "@storybook/addon-interactions": "^7.6.17",
     "@storybook/addon-links": "^7.6.17",
-    "@storybook/blocks": "^7.6.17",
-    "@storybook/react": "^7.6.17",
-    "@storybook/react-vite": "^7.6.17",
+    "@storybook/blocks": "^8.6.14",
+    "@storybook/react": "^10.2.19",
+    "@storybook/react-vite": "^10.2.19",
     "@storybook/test": "^7.6.17",
     "eslint": "^8.56.0",
     "eslint-config-prettier": "^9.1.0",
@@ -58,10 +57,10 @@
     "prop-types": "^15.8.1",
     "remark-frontmatter": "^5.0.0",
     "remark-mdx-frontmatter": "^4.0.0",
-    "storybook": "^7.6.17",
+    "storybook": "^10.2.19",
     "vite": "^5.1.0",
     "vite-jsconfig-paths": "^2.0.1",
-    "wrangler": "^3.24.0"
+    "wrangler": "^4.35.0"
   },
   "engines": {
     "node": ">=19.9.0"

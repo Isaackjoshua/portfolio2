@@ -31,8 +31,8 @@ const baseTokens = {
   fontSizeBodyM: pxToRem(18),
   fontSizeBodyS: pxToRem(16),
   fontSizeBodyXS: pxToRem(14),
-  lineHeightTitle: '1.1',
-  lineHeightBody: '1.6',
+  lineHeightTitle: '1.05',
+  lineHeightBody: '1.7',
   maxWidthS: '540px',
   maxWidthM: '720px',
   maxWidthL: '1096px',
@@ -108,10 +108,10 @@ const tokensMobileSmall = {
 
 // Tokens that change based on theme
 const dark = {
-  background: 'oklch(17.76% 0 0)',
-  backgroundLight: 'oklch(21.78% 0 0)',
-  primary: 'oklch(84.42% 0.19 202.24)',
-  accent: 'oklch(84.42% 0.19 202.24)',
+  background: 'oklch(17% 0.03 255)',
+  backgroundLight: 'oklch(21% 0.03 255)',
+  primary: 'oklch(85% 0.2 150)',
+  accent: 'oklch(84% 0.18 70)',
   error: 'oklch(65.91% 0.249 13.76)',
   text: 'var(--white)',
   textTitle: 'var(--text)',
@@ -122,8 +122,8 @@ const dark = {
 const light = {
   background: 'oklch(96.12% 0 0)',
   backgroundLight: 'var(--white)',
-  primary: 'var(--black)',
-  accent: 'oklch(84.42% 0.19 202.24)',
+  primary: 'oklch(23% 0.05 255)',
+  accent: 'oklch(72% 0.18 150)',
   error: 'oklch(63.17% 0.259 25.41)',
   text: 'var(--black)',
   textTitle: 'color-mix(in lab, var(--text) 90%, transparent)',

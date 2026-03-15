@@ -1,16 +1,10 @@
-import gamestackTexture2Large from '~/assets/gamestack-list-large.jpg';
-import gamestackTexture2Placeholder from '~/assets/gamestack-list-placeholder.jpg';
-import gamestackTexture2 from '~/assets/gamestack-list.jpg';
-import gamestackTextureLarge from '~/assets/gamestack-login-large.jpg';
-import gamestackTexturePlaceholder from '~/assets/gamestack-login-placeholder.jpg';
-import gamestackTexture from '~/assets/gamestack-login.jpg';
-import sliceTextureLarge from '~/assets/slice-app-large.jpg';
-import sliceTexturePlaceholder from '~/assets/slice-app-placeholder.jpg';
-import sliceTexture from '~/assets/slice-app.jpg';
-import sprTextureLarge from '~/assets/spr-lesson-builder-dark-large.jpg';
-import sprTexturePlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
-import sprTexture from '~/assets/spr-lesson-builder-dark.jpg';
+import tbTexture from '~/assets/projects/tuberculosis-detection.svg';
+import cvdTexture from '~/assets/projects/cvd-risk.svg';
+import escrowTexture from '~/assets/projects/mobile-money-escrow.svg';
+import { Button } from '~/components/button';
 import { Footer } from '~/components/footer';
+import { Section } from '~/components/section';
+import { Text } from '~/components/text';
 import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
 import { Profile } from './profile';
@@ -41,8 +35,8 @@ export const links = () => {
 
 export const meta = () => {
   return baseMeta({
-    title: 'Designer + Developer',
-    description: `Design portfolio of ${config.name} — a product designer working on web & mobile apps with a focus on motion, experience design, and accessibility.`,
+    title: 'AI & Machine Learning Developer',
+    description: `Portfolio of ${config.name} — focused on AI, Machine Learning, and Backend Systems.`,
   });
 };
 
@@ -98,22 +92,40 @@ export const Home = () => {
         sectionRef={intro}
         scrollIndicatorHidden={scrollIndicatorHidden}
       />
+      <Section className={styles.projectsNote} as="section" aria-label="Projects intro">
+        <Text className={styles.projectsNoteText} size="l" as="p">
+          Below are a few chosen projects. If you’d like to see more, visit my GitHub for
+          additional work and experiments.
+        </Text>
+        <Button
+          secondary
+          icon="github"
+          iconHoverShift
+          className={styles.projectsNoteButton}
+          href={config.github}
+        >
+          More on GitHub
+        </Button>
+      </Section>
       <ProjectSummary
         id="project-1"
         sectionRef={projectOne}
         visible={visibleSections.includes(projectOne.current)}
         index={1}
-        title="Designing the future of education"
-        description="Designing a platform to help educators build better online courseware"
-        buttonText="View project"
-        buttonLink="/projects/smart-sparrow"
+        title="Tuberculosis Detection CNN"
+        description="A TensorFlow/Keras CNN that detects Tuberculosis from medical imaging, with ROC-AUC evaluation, bias analysis, and Grad-CAM explainability."
+        tech={['Python', 'TensorFlow', 'Keras', 'NumPy']}
+        links={[
+          { label: 'View project', href: '/projects/tuberculosis-detection-cnn', iconEnd: 'arrow-right' },
+          { label: 'GitHub', href: 'https://github.com/Isaackjoshua/TB-Classifier', icon: 'github', secondary: true },
+        ]}
         model={{
           type: 'laptop',
-          alt: 'Smart Sparrow lesson builder',
+          alt: 'Tuberculosis Detection CNN project preview',
           textures: [
             {
-              srcSet: `${sprTexture} 1280w, ${sprTextureLarge} 2560w`,
-              placeholder: sprTexturePlaceholder,
+              srcSet: `${tbTexture} 1600w`,
+              placeholder: tbTexture,
             },
           ],
         }}
@@ -124,21 +136,20 @@ export const Home = () => {
         sectionRef={projectTwo}
         visible={visibleSections.includes(projectTwo.current)}
         index={2}
-        title="Video game progress tracking"
-        description="Design and development for a video game tracking app built in React Native"
-        buttonText="View website"
-        buttonLink="https://gamestack.hamishw.com"
+        title="Cardiovascular Disease Risk Prediction"
+        description="A machine learning system that predicts cardiovascular disease risk using clinical data and feature engineering."
+        tech={['Python', 'Scikit-learn', 'Pandas', 'SQL']}
+        links={[
+          { label: 'View project', href: '/projects/cvd-risk-prediction', iconEnd: 'arrow-right' },
+          { label: 'GitHub', href: 'https://github.com/Isaackjoshua/Cardiovascular-Disease-Risk-Prediction-Model', icon: 'github', secondary: true },
+        ]}
         model={{
-          type: 'phone',
-          alt: 'App login screen',
+          type: 'laptop',
+          alt: 'Cardiovascular risk prediction project preview',
           textures: [
             {
-              srcSet: `${gamestackTexture} 375w, ${gamestackTextureLarge} 750w`,
-              placeholder: gamestackTexturePlaceholder,
-            },
-            {
-              srcSet: `${gamestackTexture2} 375w, ${gamestackTexture2Large} 750w`,
-              placeholder: gamestackTexture2Placeholder,
+              srcSet: `${cvdTexture} 1600w`,
+              placeholder: cvdTexture,
             },
           ],
         }}
@@ -148,17 +159,20 @@ export const Home = () => {
         sectionRef={projectThree}
         visible={visibleSections.includes(projectThree.current)}
         index={3}
-        title="Biomedical image collaboration"
-        description="Increasing the amount of collaboration in Slice, an app for biomedical imaging"
-        buttonText="View project"
-        buttonLink="/projects/slice"
+        title="Mobile Money Escrow System"
+        description="A backend system to reduce fraud in mobile money transactions by introducing an escrow mechanism for telecom payment systems."
+        tech={['PostgreSQL', 'REST APIs', 'Linux', 'Docker']}
+        links={[
+          { label: 'View project', href: '/projects/mobile-money-escrow', iconEnd: 'arrow-right' },
+          { label: 'GitHub', href: config.github, icon: 'github', secondary: true },
+        ]}
         model={{
           type: 'laptop',
-          alt: 'Annotating a biomedical image in the Slice app',
+          alt: 'Mobile money escrow system project preview',
           textures: [
             {
-              srcSet: `${sliceTexture} 800w, ${sliceTextureLarge} 1920w`,
-              placeholder: sliceTexturePlaceholder,
+              srcSet: `${escrowTexture} 1600w`,
+              placeholder: escrowTexture,
             },
           ],
         }}

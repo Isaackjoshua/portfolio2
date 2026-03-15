@@ -1,11 +1,18 @@
 <p align="center">
   <img src="/public/favicon.svg" width="50" alt="Logo" />
 </p>
-<h1 align="center">Personal portfolio</h1>
+<h1 align="center">Isaack Joshua Portfolio</h1>
 
-[![Site preview](/public/site-preview.png)](https://hamishw.com)
+Forked and customized developer portfolio built with [Remix](https://remix.run/),
+[Three.js](https://threejs.org/), and [Framer Motion](https://www.framer.com/motion/).
 
-My design portfolio to showcase a few projects. Built with [Remix](https://remix.run/), [Three.js](https://threejs.org/), and [Framer Motion](https://www.framer.com/motion/). View the [live site](https://hamishw.com) or check out a live version of the [components storybook](https://storybook.hamishw.com).
+Profile:
+- Name: Isaack Joshua
+- Title: AI/ML Developer
+- Location: Tanzania
+- LinkedIn: https://www.linkedin.com/in/isaack-joshua-7277ba29a/
+- WhatsApp: +255761638781
+- GitHub: https://github.com/Isaackjoshua
 
 ## Install & run
 
@@ -37,9 +44,8 @@ npm run deploy
 
 ## Permissions
 
-I'm cool with anyone using the code or parts of the code for their own site, it is open source so people can learn from it and adapt it. However, I would encourage you to modify the theme and components it to make it your own. If you are using the site's design largely unmodified, I'd appreciate being credited as the designer of the website.
-
-I do not give permission to present any of my projects as your own (this is being actively used as my portfolio site and these are my real projects I've worked on).
+This project is based on an open-source template. If you reuse it, please follow the original
+license terms and modify it to reflect your own work and identity.
 
 ## FAQs
 

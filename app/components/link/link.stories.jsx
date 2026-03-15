@@ -7,8 +7,8 @@ export default {
 
 export const Default = () => (
   <StoryContainer style={{ fontSize: 18 }}>
-    <Link href="https://hamishw.com">Primary link</Link>
-    <Link secondary href="https://hamishw.com">
+    <Link href="https://www.linkedin.com/in/isaack-joshua-7277ba29a/">Primary link</Link>
+    <Link secondary href="https://www.linkedin.com/in/isaack-joshua-7277ba29a/">
       Secondary link
     </Link>
   </StoryContainer>

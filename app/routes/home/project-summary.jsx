@@ -25,9 +25,9 @@ export function ProjectSummary({
   index,
   title,
   description,
+  tech = [],
+  links = [],
   model,
-  buttonText,
-  buttonLink,
   alternate,
   ...rest
 }) {
@@ -89,11 +89,31 @@ export function ProjectSummary({
         <Text className={styles.description} data-visible={visible} as="p">
           {description}
         </Text>
-        <div className={styles.button} data-visible={visible}>
-          <Button iconHoverShift href={buttonLink} iconEnd="arrow-right">
-            {buttonText}
-          </Button>
-        </div>
+        {!!tech?.length && (
+          <div className={styles.tags} data-visible={visible} aria-label="Technologies used">
+            {tech.map(item => (
+              <span key={item} className={styles.tag}>
+                {item}
+              </span>
+            ))}
+          </div>
+        )}
+        {!!links?.length && (
+          <div className={styles.actions} data-visible={visible}>
+            {links.map(link => (
+              <Button
+                key={`${link.label}-${link.href}`}
+                href={link.href}
+                secondary={link.secondary}
+                icon={link.icon}
+                iconEnd={link.iconEnd}
+                iconHoverShift
+              >
+                {link.label}
+              </Button>
+            ))}
+          </div>
+        )}
       </div>
     );
   }

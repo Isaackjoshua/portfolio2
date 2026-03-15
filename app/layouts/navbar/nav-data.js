@@ -6,12 +6,8 @@ export const navLinks = [
     pathname: '/#project-1',
   },
   {
-    label: 'Details',
+    label: 'About',
     pathname: '/#details',
-  },
-  {
-    label: 'Articles',
-    pathname: '/articles',
   },
   {
     label: 'Contact',
@@ -21,18 +17,18 @@ export const navLinks = [
 
 export const socialLinks = [
   {
-    label: 'Bluesky',
-    url: `https://bsky.app/profile/${config.bluesky}`,
-    icon: 'bluesky',
+    label: 'LinkedIn',
+    url: config.linkedin,
+    icon: 'linkedin',
   },
   {
-    label: 'Figma',
-    url: `https://www.figma.com/${config.figma}`,
-    icon: 'figma',
-  },
-  {
-    label: 'Github',
-    url: `https://github.com/${config.github}`,
+    label: 'GitHub',
+    url: config.github,
     icon: 'github',
+  },
+  {
+    label: 'WhatsApp',
+    url: `https://wa.me/${config.whatsapp.replace(/[^0-9]/g, '')}`,
+    icon: 'whatsapp',
   },
 ];

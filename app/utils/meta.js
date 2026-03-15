@@ -1,7 +1,7 @@
 import config from '~/config.json';
 
-const { name, url, twitter } = config;
-const defaultOgImage = `${url}/social-image.png`;
+const { name } = config;
+const defaultOgImage = `/icon-512.png`;
 
 export function baseMeta({
   title,
@@ -22,13 +22,13 @@ export function baseMeta({
     { property: 'og:title', content: titleText },
     { property: 'og:site_name', content: name },
     { property: 'og:type', content: 'website' },
-    { property: 'og:url', content: url },
     { property: 'og:description', content: description },
     { property: 'twitter:card', content: 'summary_large_image' },
     { property: 'twitter:description', content: description },
     { property: 'twitter:title', content: titleText },
-    { property: 'twitter:site', content: url },
-    { property: 'twitter:creator', content: twitter },
     { property: 'twitter:image', content: ogImage },
-  ];
+  ].filter(item => {
+    const content = item?.content;
+    return content !== undefined && content !== null && content !== '';
+  });
 }

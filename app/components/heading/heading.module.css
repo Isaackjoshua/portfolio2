@@ -4,23 +4,23 @@
     color: var(--textTitle);
 
     &[data-level='0'] {
-      letter-spacing: -0.05em;
+      letter-spacing: -0.035em;
       font-size: var(--fontSizeH0);
     }
 
     &[data-level='1'] {
-      letter-spacing: -0.05em;
+      letter-spacing: -0.035em;
       font-size: var(--fontSizeH1);
     }
 
     &[data-level='2'] {
       font-size: var(--fontSizeH2);
-      letter-spacing: -0.04em;
+      letter-spacing: -0.03em;
     }
 
     &[data-level='3'] {
       font-size: var(--fontSizeH3);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
     }
 
     &[data-level='4'] {

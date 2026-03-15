@@ -1,3 +1,32 @@
 .home {
   overflow-x: hidden;
 }
+
+.projectsNote {
+  max-width: var(--maxWidthL);
+  margin: 0 auto;
+  padding: 0 var(--spaceOuter);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--spaceXL);
+  transform: translateY(calc(var(--spaceXL) * -1));
+
+  @media (--mediaTablet) {
+    grid-template-columns: 1fr;
+    transform: translateY(0);
+  }
+}
+
+.projectsNoteText {
+  margin: 0;
+  color: var(--textBody);
+}
+
+.projectsNoteButton {
+  justify-self: end;
+
+  @media (--mediaTablet) {
+    justify-self: start;
+  }
+}

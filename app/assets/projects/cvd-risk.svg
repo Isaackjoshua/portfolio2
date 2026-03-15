@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16070b" />
+      <stop offset="0.55" stop-color="#24060a" />
+      <stop offset="1" stop-color="#1a0b1c" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff4d6d" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#ffb703" stop-opacity="0.9" />
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#ffffff" stroke-opacity="0.06" />
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)" />
+  <rect width="1600" height="1000" fill="url(#grid)" />
+
+  <g opacity="0.95" filter="url(#glow)">
+    <path
+      d="M120 650 L 260 650 L 320 520 L 400 780 L 510 450 L 620 650 L 760 650 L 840 560 L 910 720 L 1000 460 L 1120 650 L 1480 650"
+      fill="none"
+      stroke="url(#accent)"
+      stroke-width="10"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace" fill="#fff1f4">
+    <text x="120" y="160" font-size="44" font-weight="700">Cardiovascular Disease Risk Prediction</text>
+    <text x="120" y="220" font-size="20" opacity="0.85">Scikit-learn • Feature engineering • Clinical risk factors</text>
+
+    <g opacity="0.9">
+      <rect x="120" y="300" width="620" height="420" rx="18" fill="#2a0a12" stroke="#ffffff" stroke-opacity="0.12" />
+      <text x="160" y="360" font-size="18" opacity="0.8">Pipeline</text>
+      <text x="160" y="410" font-size="16" opacity="0.8">impute -> scale -> encode -> model</text>
+      <path d="M160 440h540" stroke="#ffffff" stroke-opacity="0.12" />
+      <text x="160" y="490" font-size="18" fill="#ffd166">Top features</text>
+      <text x="160" y="530" font-size="16" opacity="0.78">age</text>
+      <rect x="240" y="518" width="420" height="18" rx="9" fill="#3b0f18" />
+      <rect x="240" y="518" width="330" height="18" rx="9" fill="url(#accent)" opacity="0.9" />
+      <text x="160" y="570" font-size="16" opacity="0.78">cholesterol</text>
+      <rect x="300" y="558" width="360" height="18" rx="9" fill="#3b0f18" />
+      <rect x="300" y="558" width="250" height="18" rx="9" fill="url(#accent)" opacity="0.8" />
+      <text x="160" y="610" font-size="16" opacity="0.78">blood pressure</text>
+      <rect x="330" y="598" width="330" height="18" rx="9" fill="#3b0f18" />
+      <rect x="330" y="598" width="220" height="18" rx="9" fill="url(#accent)" opacity="0.75" />
+    </g>
+
+    <g opacity="0.88">
+      <rect x="780" y="300" width="700" height="420" rx="18" fill="#1f0812" stroke="#ffffff" stroke-opacity="0.12" />
+      <text x="820" y="360" font-size="18" opacity="0.82">Risk score</text>
+      <text x="820" y="415" font-size="62" font-weight="700" fill="#ffb703">0.72</text>
+      <text x="820" y="455" font-size="18" opacity="0.78">Higher risk. Recommend clinical follow-up.</text>
+      <path d="M820 520h620" stroke="#ffffff" stroke-opacity="0.12" />
+      <text x="820" y="570" font-size="16" opacity="0.78">Designed for interpretability and reliable evaluation.</text>
+      <text x="820" y="610" font-size="16" opacity="0.78">Focus: clean preprocessing and feature work.</text>
+    </g>
+  </g>
+</svg>
+

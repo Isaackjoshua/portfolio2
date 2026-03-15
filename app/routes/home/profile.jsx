@@ -1,18 +1,16 @@
-import profileImgLarge from '~/assets/profile-large.jpg';
-import profileImgPlaceholder from '~/assets/profile-placeholder.jpg';
-import profileImg from '~/assets/profile.jpg';
 import { Button } from '~/components/button';
 import { DecoderText } from '~/components/decoder-text';
 import { Divider } from '~/components/divider';
 import { Heading } from '~/components/heading';
 import { Image } from '~/components/image';
 import { Link } from '~/components/link';
+import { List, ListItem } from '~/components/list';
 import { Section } from '~/components/section';
 import { Text } from '~/components/text';
 import { Transition } from '~/components/transition';
 import { Fragment, useState } from 'react';
-import { media } from '~/utils/style';
-import katakana from './katakana.svg';
+import config from '~/config.json';
+import meImage from '~/assets/Me.jpeg';
 import styles from './profile.module.css';
 
 const ProfileText = ({ visible, titleId }) => (
@@ -21,23 +19,49 @@ const ProfileText = ({ visible, titleId }) => (
       <DecoderText text="Hi there" start={visible} delay={500} />
     </Heading>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
-      I’m Hamish, currently I live in Sydney working as a senior product designer at{' '}
-      <Link href="https://www.qwilr.com">Qwilr</Link>. My projects include UX design, UI
-      animations, and icon illustration. Being comfortable with code allows me to rapidly
-      prototype and validate experiences. If you’re interested in the tools and software I
-      use check out my <Link href="/uses">uses page</Link>.
+      I’m Isaack Joshua, a Software developer focused on AI, machine learning and backend
+      systems. I enjoy building intelligent systems that solve real-world problems,
+      especially in healthcare and financial technology.
     </Text>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
-      In my spare time I like to practice Brazilian Jiu Jitsu, play video games, and{' '}
-      <Link href="/projects/volkihar-knight">make mods</Link>. I’m always down for hearing
-      about new projects, so feel free to drop me a line.
+      Contacts:{' '}
+      <Link href={config.linkedin}>LinkedIn</Link>
+      {', '}
+      <Link href={`https://wa.me/${config.whatsapp.replace(/[^0-9]/g, '')}`}>
+        WhatsApp
+      </Link>
+      {', '}
+      <Link href={config.github}>GitHub</Link>.
     </Text>
   </Fragment>
+);
+
+const SkillGroup = ({ title, items, visible }) => (
+  <div className={styles.skillGroup} data-visible={visible}>
+    <Text className={styles.skillTitle} as="h3" size="s">
+      {title}
+    </Text>
+    <List className={styles.skillList}>
+      {items.map(item => (
+        <ListItem key={item}>{item}</ListItem>
+      ))}
+    </List>
+  </div>
 );
 
 export const Profile = ({ id, visible, sectionRef }) => {
   const [focused, setFocused] = useState(false);
   const titleId = `${id}-title`;
+  const skills = [
+    { title: 'Programming', items: ['Python', 'SQL', 'JavaScript'] },
+    { title: 'Frontend', items: ['React', 'React Native', 'HTML & CSS'] },
+    {
+      title: 'AI / Machine Learning',
+      items: ['TensorFlow', 'Keras', 'Scikit-learn', 'Pandas', 'NumPy'],
+    },
+    { title: 'Backend / Systems', items: ['FastAPI', 'PostgreSQL', 'REST APIs', 'Linux (Ubuntu)'] },
+    { title: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Docker (basic)'] },
+  ];
 
   return (
     <Section
@@ -66,6 +90,19 @@ export const Profile = ({ id, visible, sectionRef }) => {
               </Button>
             </div>
             <div className={styles.column}>
+              <div className={styles.portrait} data-visible={visible}>
+                <Image
+                  reveal
+                  cover
+                  delay={100}
+                  src={meImage}
+                  placeholder={meImage}
+                  width={2340}
+                  height={2560}
+                  sizes="(max-width: 696px) 100vw, 520px"
+                  alt="Portrait of Isaack Joshua"
+                />
+              </div>
               <div className={styles.tag} aria-hidden>
                 <Divider
                   notchWidth="64px"
@@ -74,23 +111,40 @@ export const Profile = ({ id, visible, sectionRef }) => {
                   collapseDelay={1000}
                 />
                 <div className={styles.tagText} data-visible={visible}>
-                  About me
+                  Skills
                 </div>
               </div>
-              <div className={styles.image}>
-                <Image
-                  reveal
-                  delay={100}
-                  placeholder={profileImgPlaceholder}
-                  srcSet={`${profileImg} 480w, ${profileImgLarge} 960w`}
-                  width={960}
-                  height={1280}
-                  sizes={`(max-width: ${media.mobile}px) 100vw, 480px`}
-                  alt="Me smiling like a goofball at the Qwilr office in Sydney"
-                />
-                <svg className={styles.svg} data-visible={visible} viewBox="0 0 136 766">
-                  <use href={`${katakana}#katakana-profile`} />
-                </svg>
+              <div className={styles.skillsGrid} aria-label="Skills">
+                {skills.map(group => (
+                  <SkillGroup
+                    key={group.title}
+                    title={group.title}
+                    items={group.items}
+                    visible={visible}
+                  />
+                ))}
+              </div>
+              <div className={styles.quickInfo} data-visible={visible}>
+                <Text className={styles.quickTitle} as="h3" size="s">
+                  Location
+                </Text>
+                <Text className={styles.quickValue} as="p" size="l">
+                  {config.location}
+                </Text>
+                <Text className={styles.quickTitle} as="h3" size="s">
+                  WhatsApp
+                </Text>
+                <Text className={styles.quickValue} as="p" size="l">
+                  <Link href={`https://wa.me/${config.whatsapp.replace(/[^0-9]/g, '')}`}>
+                    {config.whatsapp}
+                  </Link>
+                </Text>
+                <Text className={styles.quickTitle} as="h3" size="s">
+                  GitHub
+                </Text>
+                <Text className={styles.quickValue} as="p" size="l">
+                  <Link href={config.github}>{config.github.replace('https://', '')}</Link>
+                </Text>
               </div>
             </div>
           </div>

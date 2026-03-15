@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061613" />
+      <stop offset="0.55" stop-color="#04201a" />
+      <stop offset="1" stop-color="#0a2c1f" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5cf2b4" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#a1ff6a" stop-opacity="0.9" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.06" />
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="b" />
+      <feColorMatrix
+        in="b"
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.9 0"
+        result="c"
+      />
+      <feMerge>
+        <feMergeNode in="c" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)" />
+  <rect width="1600" height="1000" fill="url(#grid)" />
+
+  <g opacity="0.9">
+    <path
+      d="M210 760 C 360 540, 540 860, 690 640 S 980 470, 1120 640 S 1340 820, 1440 560"
+      fill="none"
+      stroke="url(#accent)"
+      stroke-width="10"
+      stroke-linecap="round"
+      filter="url(#glow)"
+    />
+    <circle cx="690" cy="640" r="10" fill="#b8ffd9" opacity="0.9" />
+    <circle cx="1120" cy="640" r="10" fill="#b8ffd9" opacity="0.85" />
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace" fill="#eafff7">
+    <text x="120" y="160" font-size="44" font-weight="700">Tuberculosis Detection CNN</text>
+    <text x="120" y="220" font-size="20" opacity="0.85">TensorFlow / Keras • ROC-AUC • Bias checks • Grad-CAM explainability</text>
+
+    <g opacity="0.9">
+      <rect x="120" y="300" width="640" height="420" rx="18" fill="#0b2a22" stroke="#b8ffd9" stroke-opacity="0.18" />
+      <text x="160" y="360" font-size="18" opacity="0.8">model.evaluate()</text>
+      <text x="160" y="410" font-size="22" fill="#b8ffd9">ROC-AUC: 0.94</text>
+      <text x="160" y="450" font-size="18" opacity="0.85">Sensitivity: 0.91</text>
+      <text x="160" y="485" font-size="18" opacity="0.85">Specificity: 0.89</text>
+      <text x="160" y="540" font-size="16" opacity="0.7">grad_cam(lung_region) -> heatmap</text>
+      <rect x="160" y="580" width="560" height="22" rx="11" fill="#113a30" />
+      <rect x="160" y="580" width="420" height="22" rx="11" fill="url(#accent)" opacity="0.9" />
+      <text x="160" y="670" font-size="16" opacity="0.7">bias_analysis(groups=['age', 'sex'])</text>
+    </g>
+
+    <g opacity="0.85">
+      <rect x="820" y="300" width="660" height="420" rx="18" fill="#071f1a" stroke="#b8ffd9" stroke-opacity="0.16" />
+      <text x="860" y="360" font-size="18" opacity="0.8">Explainability</text>
+      <path d="M860 420h580" stroke="#ffffff" stroke-opacity="0.12" />
+      <text x="860" y="470" font-size="16" opacity="0.75">Grad-CAM highlights contribute to trust and debugging.</text>
+      <text x="860" y="510" font-size="16" opacity="0.75">Focus: medically relevant regions, not artifacts.</text>
+      <path d="M860 590h580" stroke="#ffffff" stroke-opacity="0.12" />
+      <text x="860" y="640" font-size="16" opacity="0.75">Built for real-world imaging workflows.</text>
+    </g>
+  </g>
+</svg>
+

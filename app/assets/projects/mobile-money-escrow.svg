@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061025" />
+      <stop offset="0.55" stop-color="#071a38" />
+      <stop offset="1" stop-color="#0b223f" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0.9" />
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#ffffff" stroke-opacity="0.06" />
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)" />
+  <rect width="1600" height="1000" fill="url(#grid)" />
+
+  <g filter="url(#glow)" opacity="0.95">
+    <rect x="122" y="240" width="1356" height="620" rx="28" fill="#081a3a" stroke="#ffffff" stroke-opacity="0.12" />
+    <path d="M300 400h1000" stroke="url(#accent)" stroke-width="10" stroke-linecap="round" />
+    <path d="M300 520h720" stroke="#ffffff" stroke-opacity="0.12" stroke-width="8" stroke-linecap="round" />
+    <path d="M300 600h860" stroke="#ffffff" stroke-opacity="0.12" stroke-width="8" stroke-linecap="round" />
+    <path d="M300 680h520" stroke="#ffffff" stroke-opacity="0.12" stroke-width="8" stroke-linecap="round" />
+    <circle cx="320" cy="400" r="14" fill="#93c5fd" />
+    <circle cx="1280" cy="400" r="14" fill="#93c5fd" />
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace" fill="#eef6ff">
+    <text x="120" y="160" font-size="44" font-weight="700">Mobile Money Escrow System</text>
+    <text x="120" y="220" font-size="20" opacity="0.85">Backend fraud prevention for Mpesa, Tigo Pesa, and similar telecom payments</text>
+
+    <g opacity="0.9">
+      <text x="200" y="350" font-size="18" opacity="0.85">Flow</text>
+      <text x="200" y="430" font-size="16" opacity="0.78">payer -> escrow_hold -> verify -> release_to_payee</text>
+      <text x="200" y="500" font-size="16" opacity="0.78">dispute -> lock -> review -> refund_or_release</text>
+    </g>
+
+    <g opacity="0.88">
+      <rect x="1100" y="520" width="320" height="220" rx="18" fill="#071733" stroke="#ffffff" stroke-opacity="0.12" />
+      <text x="1140" y="580" font-size="18" opacity="0.85">Guarantees</text>
+      <text x="1140" y="630" font-size="16" opacity="0.78">idempotent payments</text>
+      <text x="1140" y="670" font-size="16" opacity="0.78">audit logs</text>
+      <text x="1140" y="710" font-size="16" opacity="0.78">reconciliation ready</text>
+    </g>
+  </g>
+</svg>
+
